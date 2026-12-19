@@ -1,193 +1,113 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VIST272 Portfolio</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#500000">
+    <meta name="description" content="Texas A&M University VIST 272 Visual Computing: official course description and Fall 2026 lecture and lab schedule.">
+    <title>VIST 272 Visual Computing | Texas A&amp;M University</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Manrope:wght@400;500;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&family=Open+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&family=Work+Sans:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 </head>
-
 <body>
     <header class="site-header">
-        <div class="logo">VIST272</div>
-        <nav class="nav">
-            <a href="#projects">Projects</a>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#contact">Contact</a>
+        <a class="wordmark" href="#top" aria-label="Texas A&M University, VIST 272 home">
+            <span class="wordmark__university">Texas A&amp;M<br>University</span>
+            <span class="wordmark__divider" aria-hidden="true"></span>
+            <span class="wordmark__course">VIST 272<small>Visual Computing</small></span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="#about">Course</a>
+            <a href="#schedule">Schedule</a>
         </nav>
-        <a class="cta" href="#contact">Let's talk</a>
     </header>
 
-    <main>
-        <section class="hero">
-            <div class="hero__content">
-                <p class="eyebrow">Portfolio Demo</p>
-                <h1>Hi, I'm Your Name.</h1>
-                <p class="lede">Visual computing student at Texas A&M, building playful, interactive experiences that
-                    blend code and design.</p>
-                <div class="hero__actions">
-                    <a class="btn primary" href="#projects">See recent work</a>
-                    <a class="btn ghost" href="#about">Course journey</a>
-                </div>
+    <main id="top">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero__copy">
+                <p class="eyebrow"><span class="eyebrow__dot"></span> VIST 272 <span class="eyebrow__divider">/</span> Visual Computing</p>
+                <h1 id="hero-title">Make the<br><span>invisible</span> visible.</h1>
+                <p class="hero__lede">Explore how images, motion, and three-dimensional worlds come to life through code.</p>
             </div>
-            <div class="hero__card">
-                <p class="stat-label">In this course</p>
-                <div class="stat">
-                    <span class="stat__number">272</span>
-                    <span class="stat__text">creative hours</span>
-                </div>
-                <p class="stat-note">Exploring shaders, generative art, and interactive sketches.</p>
+            <div class="hero-art" aria-label="Abstract illustration of colorful shapes and orbiting paths" role="img">
+                <div class="hero-art__label"><span>01</span> A canvas for computation</div>
+                <div class="orbit orbit--one"></div>
+                <div class="orbit orbit--two"></div>
+                <div class="orbit orbit--three"></div>
+                <div class="orb orb--blue"></div>
+                <div class="orb orb--orange"></div>
+                <div class="orb orb--pink"></div>
+                <div class="orb orb--yellow"></div>
+                <div class="hero-art__caption">Pixels → patterns → perspective</div>
             </div>
         </section>
 
-        <section id="projects" class="section">
-            <div class="section__header">
-                <p class="eyebrow">Projects</p>
-                <h2>Selected work</h2>
-                <p class="lede">A small set of sketches and studies from VIST272. Swap in your own links or screenshots.
-                </p>
+        <section id="about" class="course-intro section">
+            <div class="section-kicker"><span>01</span> The course</div>
+            <div class="course-intro__body">
+                <h2>Code is another way<br>to <em>see the world.</em></h2>
+                <div class="course-intro__text">
+                    <p class="catalog-label">Official course description</p>
+                    <blockquote class="course-description">Emphasis on the procedural and mathematical principles underlying computer programming for visual display and interaction; basics of digital image processing, parametric and implicit shape description, and applied linear algebra; includes an introduction to scripting in a 3D gaming package.</blockquote>
+                    <p class="description-source">From the <a href="https://catalog.tamu.edu/undergraduate/course-descriptions/vist/" target="_blank" rel="noreferrer">Texas A&amp;M University Undergraduate Catalog <span aria-hidden="true">↗</span></a>.</p>
+                    <p>Explore image processing, transformations, geometry, shading, and perspective through computation.</p>
+                </div>
             </div>
-            <div class="grid">
-                <article class="card">
-                    <div class="tag">Creative Coding</div>
-                    <h3>Challenge 1</h3>
-                    <p>Interactive creative coding exploration with p5.js.</p>
-                    <a class="inline-link" href="#"
-                        onclick="openProject('projects/Challenge1/index.html', 'Challenge 1'); return false;"
-                        aria-label="View Challenge 1 project">View project →</a>
-                </article>
-                <article class="card">
-                    <div class="tag">Rendering</div>
-                    <h3>Four-View Explorer</h3>
-                    <p>WebGL exploration of multiple camera views to understand projection and shading.</p>
-                    <a class="inline-link" href="#" aria-label="View Four-View Explorer project">View project →</a>
-                </article>
-                <article class="card">
-                    <div class="tag">Study</div>
-                    <h3>Image Processing Lab</h3>
-                    <p>Brightness, blur, and edge detection experiments built with custom pixel shaders.</p>
-                    <a class="inline-link" href="#" aria-label="View Image Processing Lab project">View project →</a>
-                </article>
+            <div class="topic-strip" aria-label="Course topics">
+                <span>Image processing</span><span>Transforms</span><span>Shading</span><span>3D graphics</span><span>Perspective</span>
             </div>
         </section>
 
-        <section id="about" class="section section--split">
-            <div>
-                <p class="eyebrow">About</p>
-                <h2>What drives my work</h2>
-                <p class="lede">Curiosity and play. I'm interested in how code can sketch feelings — light, rhythm, and
-                    motion — not just render shapes.</p>
-            </div>
-            <div class="about-list">
-                <div class="about-item">
-                    <h4>Focus</h4>
-                    <p>Generative art, human-computer interaction, and storytelling through interactive visuals.</p>
+        <section id="schedule" class="schedule-section section" aria-labelledby="schedule-title">
+            <div class="section-heading">
+                <div>
+                    <div class="section-kicker"><span>02</span> Fall 2026 calendar</div>
+                    <h2 id="schedule-title">Lecture &amp; lab<br><em>meetings.</em></h2>
                 </div>
-                <div class="about-item">
-                    <h4>In this class</h4>
-                    <p>Experimenting weekly with p5.js and WebGL to learn how visuals are built from the pixel up.</p>
+                <p>Browse dated class meetings across the semester. University holidays and redefined days are marked in the calendar.</p>
+            </div>
+            <p class="calendar-caption" id="calendar-caption">Recurring meetings follow the supplied weekly schedule between TAMU's first and last class days. Official calendar exceptions override the regular weekday pattern.</p>
+            <div class="calendar-tools">
+                <div class="calendar-controls" aria-label="Calendar navigation">
+                    <button class="calendar-control" id="calendar-previous" type="button" aria-label="Previous month">←</button>
+                    <h3 class="calendar-month" id="calendar-month" aria-live="polite" aria-atomic="true">August 2026</h3>
+                    <button class="calendar-control" id="calendar-next" type="button" aria-label="Next month">→</button>
                 </div>
-                <div class="about-item">
-                    <h4>Beyond</h4>
-                    <p>Available for collaborations and internships. Open to sharing process and code with peers.</p>
-                </div>
+                <button class="calendar-download" id="calendar-download" type="button">Download calendar (.ics)</button>
             </div>
-        </section>
-
-        <section id="skills" class="section">
-            <div class="section__header">
-                <p class="eyebrow">Skills</p>
-                <h2>Tools & topics</h2>
+            <div class="calendar-legend" aria-label="Calendar legend">
+                <span><i class="calendar-legend__mark calendar-legend__mark--class" aria-hidden="true"></i>Class meeting</span>
+                <span><i class="calendar-legend__mark calendar-legend__mark--holiday" aria-hidden="true"></i>No classes</span>
+                <span><i class="calendar-legend__mark calendar-legend__mark--redefined" aria-hidden="true"></i>Redefined day</span>
             </div>
-            <div class="pill-row">
-                <span class="pill">p5.js</span>
-                <span class="pill">WebGL</span>
-                <span class="pill">Shaders</span>
-                <span class="pill">JavaScript</span>
-                <span class="pill">Figma</span>
-                <span class="pill">Adobe CC</span>
-                <span class="pill">GitHub Pages</span>
+            <div class="calendar-scroll">
+                <table class="calendar-table" aria-label="Fall 2026 VIST 272 calendar" aria-describedby="calendar-caption">
+                    <thead>
+                        <tr><th scope="col">Sun</th><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th><th scope="col">Sat</th></tr>
+                    </thead>
+                    <tbody id="calendar-grid">
+                        <tr><td class="calendar-loading" colspan="7">Loading Fall 2026 calendar…</td></tr>
+                    </tbody>
+                </table>
             </div>
-        </section>
-
-        <section id="contact" class="section contact">
-            <div>
-                <p class="eyebrow">Contact</p>
-                <h2>Let’s build something</h2>
-                <p class="lede">Email me or connect on GitHub. Replace these with your own links before sharing.</p>
-                <div class="contact-links">
-                    <a class="btn primary" href="mailto:you@example.com">Email me</a>
-                    <a class="btn ghost" href="https://github.com/your-handle" target="_blank"
-                        rel="noreferrer">GitHub</a>
-                </div>
-            </div>
-            <div class="contact-card">
-                <p class="stat-label">Next steps</p>
-                <ul>
-                    <li>Swap in your name, links, and project screenshots.</li>
-                    <li>Publish with GitHub Pages.</li>
-                    <li>Iterate weekly as your course projects grow.</li>
-                </ul>
-            </div>
+            <p class="calendar-source">
+                Academic dates and exceptions follow the <a href="https://calendar.tamu.edu/registrar/" target="_blank" rel="noreferrer">Texas A&amp;M Office of the Registrar calendar</a>: <a href="https://calendar.tamu.edu/registrar/event/372140-first-day-of-classes" target="_blank" rel="noreferrer">first day</a>, <a href="https://calendar.tamu.edu/registrar/event/372143-labor-day-no-classes" target="_blank" rel="noreferrer">Labor Day</a>, <a href="https://calendar.tamu.edu/registrar/event/372158-reading-day-no-classes" target="_blank" rel="noreferrer">November reading day</a>, <a href="https://calendar.tamu.edu/registrar/event/372159-thanksgiving-holiday-no-classes" target="_blank" rel="noreferrer">Thanksgiving</a>, <a href="https://calendar.tamu.edu/registrar/event/372300-fall-redefined-day-students-attend-friday-classes-nur" target="_blank" rel="noreferrer">Fall redefined day</a>, <a href="https://calendar.tamu.edu/registrar/event/372162-last-day-of-classes-fall-2026" target="_blank" rel="noreferrer">last day of classes</a>, and <a href="https://calendar.tamu.edu/registrar/event/372165-reading-day-no-classes" target="_blank" rel="noreferrer">December reading day</a>.
+            </p>
+            <p class="calendar-source-note">TAMU's Fall 2026 Semester-at-a-Glance lists November 27 as a Thanksgiving no-class day. Its current PDF URL is unavailable, so confirm that Friday exception with the Registrar or course site.</p>
+            <noscript>
+                <p class="calendar-source-note">Enable JavaScript to browse the monthly calendar. Weekly schedule: Lecture MW, 3:00–3:50 PM; Lab 500 F, 9:10–10:50 AM, ARCC 206C; Lab 501 MW, 10:20–11:10 AM, ARCC 307; Lab 502 MW, 4:30–5:20 PM, LAAH 242; Lab 503 TR, 3:00–3:50 PM, ARCC 206C; Lab 504 TR, 8:00–8:50 AM, ARCC 307.</p>
+            </noscript>
         </section>
     </main>
 
     <footer class="site-footer">
-        <span>© 2024 Your Name — VIST272</span>
-        <span>Built with HTML & CSS, ready for GitHub Pages.</span>
+        <a class="wordmark wordmark--footer" href="#top"><span class="wordmark__university">Texas A&amp;M<br>University</span><span class="wordmark__divider" aria-hidden="true"></span><span class="wordmark__course">VIST 272<small>Visual Computing</small></span></a>
+        <p>Visual Computing <span aria-hidden="true">·</span> Fall 2026</p>
+        <a href="#top" class="back-to-top">Back to top ↑</a>
     </footer>
-
-    <!-- Project Modal -->
-    <dialog id="projectModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 id="modalTitle"></h3>
-                <button class="modal-close" onclick="closeProject()">&times;</button>
-            </div>
-            <iframe id="projectFrame" src="" frameborder="0" allowfullscreen></iframe>
-        </div>
-    </dialog>
-
-    <script>
-        function openProject(url, title) {
-            const modal = document.getElementById('projectModal');
-            modal.showModal();
-            document.getElementById('projectFrame').src = url;
-            document.getElementById('modalTitle').textContent = title;
-        }
-
-        function closeProject() {
-            const modal = document.getElementById('projectModal');
-            modal.close();
-            document.getElementById('projectFrame').src = '';
-        }
-
-        // Close modal when clicking on backdrop
-        document.getElementById('projectModal').addEventListener('click', (event) => {
-            const modal = event.currentTarget;
-            const rect = modal.getBoundingClientRect();
-            const isInDialog = (rect.top <= event.clientY && event.clientY <= rect.top + rect.height &&
-                rect.left <= event.clientX && event.clientX <= rect.left + rect.width);
-            if (!isInDialog) {
-                closeProject();
-            }
-        });
-
-        // Close modal with Escape key
-        document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape') {
-                closeProject();
-            }
-        });
-    </script>
+    <script src="schedule.js" defer></script>
 </body>
-
 </html>

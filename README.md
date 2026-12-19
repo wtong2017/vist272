@@ -1,29 +1,20 @@
-# VIST272 Portfolio
+# VIST 272 — Visual Computing
 
-A modern, responsive portfolio site for visual computing students at Texas A&M.
+A responsive course website for VIST 272, with the official course description and Fall 2026 meeting schedule.
 
-## ✨ Features
+## Site contents
 
-- **Modern Design**: Clean, professional layout with smooth animations
-- **Responsive**: Optimized for all screen sizes
-- **Fast**: Lightweight HTML & CSS, no build process required
-- **SEO-Friendly**: Proper meta tags and semantic HTML
+- Texas A&M University course description, linked to the official Undergraduate Catalog
+- Course overview and visual-computing topics
+- Interactive monthly Fall 2026 lecture and lab calendar with a downloadable iCalendar file
+- TAMU Office of the Registrar links for semester dates, no-class days, and the redefined day
 
-## 🛠️ Technologies
+The design uses TAMU's Aggie Maroon web palette and recommended typefaces. It is a course site, not an official university unit website, and does not reproduce university logo artwork. See the [TAMU web branding guidance](https://marcomm.tamu.edu/creative-platform/visual-style/web-branding/) and [Aggie brand fonts](https://marcomm.tamu.edu/creative-platform/visual-style/aggie-brand-fonts/).
 
-- HTML5
-- CSS3 (Custom properties, Grid, Flexbox)
-- Google Fonts (Space Grotesk, Manrope)
-- p5.js
+The course description links to the [Texas A&M Undergraduate Catalog](https://catalog.tamu.edu/undergraduate/course-descriptions/vist/). Course materials are intentionally not listed or linked on this website; source materials remain in the course repository.
 
-## 📝 License
+The class calendar uses the supplied weekly meeting times, bounded by TAMU's August 24 first day and December 3 last day of Fall 2026 classes. Official holidays and the December 1 redefined Friday schedule override the weekly pattern. The TAMU Fall 2026 Semester-at-a-Glance lists November 27 as a no-class Thanksgiving day, but its current PDF URL is unavailable; the site flags that date for confirmation.
 
-Feel free to use this template for your own portfolio!
+## Development
 
-## 🤝 Contributing
-
-This is a personal portfolio template. Feel free to fork and customize for your own use.
-
----
-
-Built for VIST272 at Texas A&M University
+This is a static site. Open `index.html` in a browser or serve the repository root with any static file server. No build step or package installation is required.
