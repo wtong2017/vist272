@@ -21,6 +21,7 @@
         </a>
         <nav class="site-nav" aria-label="Main navigation">
             <a href="#about">Course</a>
+            <a href="#examples">Examples</a>
             <a href="#schedule">Schedule</a>
         </nav>
     </header>
@@ -61,15 +62,91 @@
             </div>
         </section>
 
+        <section id="examples" class="examples-section section" aria-labelledby="examples-title">
+            <div class="section-heading">
+                <div>
+                    <div class="section-kicker"><span>02</span> Assignment examples</div>
+                    <h2 id="examples-title">Ideas made<br><em>visible.</em></h2>
+                </div>
+                <p>Explore one example for each assignment. These browser previews use JavaScript; course programming uses Python p5.</p>
+            </div>
+            <div class="demo-grid">
+                <article class="demo-card">
+                    <div class="demo-card__heading">
+                        <span class="demo-card__number">Assignment 01</span>
+                        <h3>Implicit forms</h3>
+                        <p>Nearby fields blend into a single blobby shape as the threshold changes.</p>
+                    </div>
+                    <div class="demo-canvas" id="demo-implicit"></div>
+                    <p class="demo-card__hint">Watch the shapes merge; click the sketch to replay.</p>
+                </article>
+                <article class="demo-card">
+                    <div class="demo-card__heading">
+                        <span class="demo-card__number">Assignment 02</span>
+                        <h3>Image masks</h3>
+                        <p>A color key makes the foreground transparent; click the pipe bowl to send up a bubble.</p>
+                    </div>
+                    <div class="demo-canvas" id="demo-masks"></div>
+                    <p class="demo-card__hint">Click inside the bowl to release a bubble.</p>
+                </article>
+                <article class="demo-card">
+                    <div class="demo-card__heading">
+                        <span class="demo-card__number">Assignment 03</span>
+                        <h3>Convolution filters</h3>
+                        <p>Compare an original image with low-pass blur and high-pass sharpening.</p>
+                    </div>
+                    <div class="demo-canvas" id="demo-convolution"></div>
+                    <p class="demo-card__hint">Original at top left, blur at top right, and sharpening at bottom left.</p>
+                </article>
+                <article class="demo-card">
+                    <div class="demo-card__heading">
+                        <span class="demo-card__number">Assignment 04</span>
+                        <h3>Orbits &amp; transforms</h3>
+                        <p>Planets circle each star through repeated rotations and translations.</p>
+                    </div>
+                    <div class="demo-canvas" id="demo-orbits"></div>
+                    <p class="demo-card__hint">Click anywhere to add a star and its orbiting planets.</p>
+                </article>
+                <article class="demo-card">
+                    <div class="demo-card__heading">
+                        <span class="demo-card__number">Assignment 05</span>
+                        <h3>Interpolated color</h3>
+                        <p>Vertex colors blend smoothly across a triangle using barycentric weights.</p>
+                    </div>
+                    <div class="demo-canvas" id="demo-interpolation"></div>
+                    <p class="demo-card__hint">Click three points to create a shaded triangle.</p>
+                </article>
+                <article class="demo-card">
+                    <div class="demo-card__heading">
+                        <span class="demo-card__number">Assignment 06</span>
+                        <h3>Articulated motion</h3>
+                        <p>A three-dimensional robot arm animates through linked joint rotations.</p>
+                    </div>
+                    <div class="demo-canvas" id="demo-robot"></div>
+                    <p class="demo-card__hint">The arm moves continuously through a repeating range.</p>
+                </article>
+                <article class="demo-card">
+                    <div class="demo-card__heading">
+                        <span class="demo-card__number">Assignment 07</span>
+                        <h3>Perspective projection</h3>
+                        <p>Parallel grid lines and box edges converge toward a shared vanishing point.</p>
+                    </div>
+                    <div class="demo-canvas" id="demo-perspective"></div>
+                    <p class="demo-card__hint">A static view of a grid and boxes in one-point perspective.</p>
+                </article>
+            </div>
+        </section>
+
         <section id="schedule" class="schedule-section section" aria-labelledby="schedule-title">
             <div class="section-heading">
                 <div>
-                    <div class="section-kicker"><span>02</span> Fall 2026 calendar</div>
+                    <div class="section-kicker"><span>03</span> Fall 2026 calendar</div>
                     <h2 id="schedule-title">Lecture &amp; lab<br><em>meetings.</em></h2>
                 </div>
                 <p>Browse dated class meetings across the semester. University holidays and redefined days are marked in the calendar.</p>
             </div>
             <p class="calendar-caption" id="calendar-caption">Recurring meetings follow the supplied weekly schedule between TAMU's first and last class days. Official calendar exceptions override the regular weekday pattern.</p>
+            <p class="calendar-topic-note">Lecture topics follow the Fall 2025 syllabus by semester week; lab topics draw on the syllabus and available Python p5 practical materials.</p>
             <div class="calendar-tools">
                 <div class="calendar-controls" aria-label="Calendar navigation">
                     <button class="calendar-control" id="calendar-previous" type="button" aria-label="Previous month">←</button>
@@ -108,6 +185,8 @@
         <p>Visual Computing <span aria-hidden="true">·</span> Fall 2026</p>
         <a href="#top" class="back-to-top">Back to top ↑</a>
     </footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js" defer></script>
+    <script src="demos.js" defer></script>
     <script src="schedule.js" defer></script>
 </body>
 </html>

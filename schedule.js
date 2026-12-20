@@ -15,6 +15,24 @@
         ["2026-11-27", "Thanksgiving Holiday — no classes"],
         ["2026-12-04", "Reading Day — no classes"]
     ]);
+    // Topics follow the 2025 syllabus and available Python p5 practicals by semester week.
+    const weeklyTopics = [
+        { lecture: "Parametric vs. implicit functions", lab: "Python p5 setup and coordinate frames" },
+        { lecture: "Analytic geometry and implicit functions", lab: "Implicit functions and blobby shapes" },
+        { lecture: "Working with images", lab: "Unreal setup and Blueprint scripting" },
+        { lecture: "Image composition", lab: "Image masks, green screen, and bubble animation" },
+        { lecture: "Image filtering and convolution", lab: "Unreal textures, materials and meshes" },
+        { lecture: "Matrices and basic linear algebra", lab: "Convolution: blur, high-pass, and edge detection" },
+        { lecture: "Linear transformations with matrices", lab: "Unreal shaders and lighting" },
+        { lecture: "Affine transformations and homogeneous coordinates", lab: "Affine transforms: stars and planets" },
+        { lecture: "Affine transformations and barycentric coordinates", lab: "Unreal character controller" },
+        { lecture: "Interpolation across a surface", lab: "Triangle scan conversion and interpolated color" },
+        { lecture: "2D points and vectors in homogeneous coordinates", lab: "Unreal animation" },
+        { lecture: "Scene graphs and 3D transformations", lab: "3D robot-arm geometry and joint transformations" },
+        { lecture: "Projection transformations", lab: "Unreal user interfaces" },
+        { lecture: null, lab: "One-point perspective projection" },
+        { lecture: "Data structures", lab: "Building a simple game in Unreal" }
+    ];
     const calendarMarkers = [
         { date: firstClassDate, kind: "term", title: "First day of classes" },
         { date: "2026-09-07", kind: "holiday", title: noClassDates.get("2026-09-07") },
@@ -74,8 +92,10 @@
         if (noClassDates.has(key)) continue;
 
         const weekday = key === redefinedDate ? 5 : date.getUTCDay();
+        const weekIndex = Math.floor((date.getTime() - firstDate.getTime()) / (7 * 24 * 60 * 60 * 1000));
         for (const meeting of weekdayMeetings[weekday] ?? []) {
-            classEvents.push({ ...meeting, date: key, kind: key === redefinedDate ? "redefined" : "class" });
+            const topic = weeklyTopics[weekIndex]?.[meeting.label === "Lecture" ? "lecture" : "lab"] ?? null;
+            classEvents.push({ ...meeting, date: key, topic, kind: key === redefinedDate ? "redefined" : "class" });
         }
     }
 
@@ -109,6 +129,13 @@
             room.className = "calendar-event__detail";
             room.textContent = event.room;
             element.append(room);
+        }
+
+        if (event.topic) {
+            const topic = document.createElement("span");
+            topic.className = "calendar-event__topic";
+            topic.textContent = event.topic;
+            element.append(topic);
         }
 
         cell.append(element);
@@ -191,9 +218,12 @@
 
     function timedEventToIcs(event, stamp) {
         const section = event.label === "Lecture" ? "Lecture" : event.label;
-        const description = event.kind === "redefined"
+        const meetingDescription = event.kind === "redefined"
             ? "Fall redefined day: attend Friday classes."
             : `${section} meeting in the Fall 2026 weekly schedule.`;
+        const description = event.topic
+            ? `${meetingDescription} Topic: ${event.topic}. Topics follow the 2025 syllabus and available Python p5 practical materials by semester week.`
+            : meetingDescription;
         const uid = `vist272-${event.date}-${section.toLowerCase().replaceAll(" ", "-")}@calendar.local`;
         const lines = [
             "BEGIN:VEVENT",
@@ -257,7 +287,25 @@
             ...events,
             "END:VCALENDAR"
         ].join("\r\n");
-        const file = new Blob([`${calendar}\r\n`], { type: "text/calendar;charset=utf-8" });
+        const encoder = new TextEncoder();
+        const foldedCalendar = calendar.split("\r\n").map((line) => {
+            const parts = [];
+            let part = "";
+            let length = 0;
+            for (const char of line) {
+                const bytes = encoder.encode(char).length;
+                if (length + bytes > 75) {
+                    parts.push(part);
+                    part = " ";
+                    length = 1;
+                }
+                part += char;
+                length += bytes;
+            }
+            parts.push(part);
+            return parts.join("\r\n");
+        }).join("\r\n");
+        const file = new Blob([`${foldedCalendar}\r\n`], { type: "text/calendar;charset=utf-8" });
         const url = URL.createObjectURL(file);
         const link = document.createElement("a");
         link.href = url;

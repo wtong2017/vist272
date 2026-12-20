@@ -448,6 +448,81 @@ h2 em {
     font-size: 13px;
 }
 
+.examples-section {
+    padding: 67px 18px 34px;
+}
+
+.examples-section .section-heading {
+    margin-bottom: 32px;
+}
+
+.demo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.demo-card {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: #fff;
+}
+
+.demo-card__heading {
+    min-height: 120px;
+}
+
+.demo-card__number {
+    color: var(--aggie-maroon);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.demo-card h3 {
+    margin: 9px 0 7px;
+    color: #202020;
+    font-family: var(--display);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.15;
+}
+
+.demo-card__heading p {
+    max-width: 420px;
+    margin: 0 0 14px;
+    color: #535353;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.demo-canvas {
+    display: grid;
+    min-height: 250px;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid #dedede;
+    border-radius: 3px;
+    background: #171717;
+}
+
+.demo-canvas canvas {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+}
+
+.demo-card__hint {
+    min-height: 30px;
+    margin: 10px 0 0;
+    color: #666;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
 .schedule-section {
     padding: 67px 18px 74px;
 }
@@ -457,6 +532,14 @@ h2 em {
     margin: -17px 0 22px;
     color: #535353;
     font-size: 11px;
+}
+
+.calendar-topic-note {
+    max-width: 700px;
+    margin: -10px 0 22px;
+    color: #535353;
+    font-size: 10px;
+    line-height: 1.6;
 }
 
 .calendar-tools {
@@ -639,6 +722,12 @@ h2 em {
     color: var(--aggie-maroon);
     font-size: 8px;
     font-weight: 700;
+}
+
+.calendar-event__topic {
+    display: block;
+    margin-top: 3px;
+    font-weight: 600;
 }
 
 .calendar-loading {
@@ -1195,6 +1284,27 @@ h2 em {
 
     .course-intro__text {
         font-size: 13px;
+    }
+
+    .examples-section {
+        padding: 48px 0 24px;
+    }
+
+    .demo-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .demo-card {
+        padding: 14px;
+    }
+
+    .demo-card__heading {
+        min-height: 0;
+    }
+
+    .demo-card h3 {
+        font-size: 22px;
     }
 
     .topic-strip {
