@@ -3,7 +3,6 @@
     const monthHeading = document.getElementById("calendar-month");
     const previousButton = document.getElementById("calendar-previous");
     const nextButton = document.getElementById("calendar-next");
-    const downloadButton = document.getElementById("calendar-download");
 
     const firstClassDate = "2026-08-24";
     const lastClassDate = "2026-12-03";
@@ -45,25 +44,25 @@
     ];
     const weekdayMeetings = {
         1: [
-            { label: "Lab 501", time: "10:20–11:10 AM", start: "10:20", end: "11:10", room: "ARCC 307" },
-            { label: "Lecture", time: "3:00–3:50 PM", start: "15:00", end: "15:50", room: "" },
-            { label: "Lab 502", time: "4:30–5:20 PM", start: "16:30", end: "17:20", room: "LAAH 242" }
+            { label: "Lab 501", time: "10:20–11:10 AM", room: "ARCC 307" },
+            { label: "Lecture", time: "3:00–3:50 PM", room: "" },
+            { label: "Lab 502", time: "4:30–5:20 PM", room: "LAAH 242" }
         ],
         2: [
-            { label: "Lab 504", time: "8:00–8:50 AM", start: "08:00", end: "08:50", room: "ARCC 307" },
-            { label: "Lab 503", time: "3:00–3:50 PM", start: "15:00", end: "15:50", room: "ARCC 206C" }
+            { label: "Lab 504", time: "8:00–8:50 AM", room: "ARCC 307" },
+            { label: "Lab 503", time: "3:00–3:50 PM", room: "ARCC 206C" }
         ],
         3: [
-            { label: "Lab 501", time: "10:20–11:10 AM", start: "10:20", end: "11:10", room: "ARCC 307" },
-            { label: "Lecture", time: "3:00–3:50 PM", start: "15:00", end: "15:50", room: "" },
-            { label: "Lab 502", time: "4:30–5:20 PM", start: "16:30", end: "17:20", room: "LAAH 242" }
+            { label: "Lab 501", time: "10:20–11:10 AM", room: "ARCC 307" },
+            { label: "Lecture", time: "3:00–3:50 PM", room: "" },
+            { label: "Lab 502", time: "4:30–5:20 PM", room: "LAAH 242" }
         ],
         4: [
-            { label: "Lab 504", time: "8:00–8:50 AM", start: "08:00", end: "08:50", room: "ARCC 307" },
-            { label: "Lab 503", time: "3:00–3:50 PM", start: "15:00", end: "15:50", room: "ARCC 206C" }
+            { label: "Lab 504", time: "8:00–8:50 AM", room: "ARCC 307" },
+            { label: "Lab 503", time: "3:00–3:50 PM", room: "ARCC 206C" }
         ],
         5: [
-            { label: "Lab 500", time: "9:10–10:50 AM", start: "09:10", end: "10:50", room: "ARCC 206C" }
+            { label: "Lab 500", time: "9:10–10:50 AM", room: "ARCC 206C" }
         ]
     };
 
@@ -76,11 +75,6 @@
         String(date.getUTCMonth() + 1).padStart(2, "0"),
         String(date.getUTCDate()).padStart(2, "0")
     ].join("-");
-    const nextDateKey = (key) => {
-        const date = dateFromKey(key);
-        date.setUTCDate(date.getUTCDate() + 1);
-        return dateKey(date);
-    };
     const monthNumber = (date) => date.getUTCFullYear() * 12 + date.getUTCMonth();
     const firstDate = dateFromKey(firstClassDate);
     const lastDate = dateFromKey(lastClassDate);
@@ -212,108 +206,5 @@
         renderMonth(activeMonth.getUTCFullYear(), activeMonth.getUTCMonth());
     });
 
-    function escapeIcsText(value) {
-        return value.replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
-    }
-
-    function timedEventToIcs(event, stamp) {
-        const section = event.label === "Lecture" ? "Lecture" : event.label;
-        const meetingDescription = event.kind === "redefined"
-            ? "Fall redefined day: attend Friday classes."
-            : `${section} meeting in the Fall 2026 weekly schedule.`;
-        const description = event.topic
-            ? `${meetingDescription} Topic: ${event.topic}. Topics follow the 2025 syllabus and available Python p5 practical materials by semester week.`
-            : meetingDescription;
-        const uid = `vist272-${event.date}-${section.toLowerCase().replaceAll(" ", "-")}@calendar.local`;
-        const lines = [
-            "BEGIN:VEVENT",
-            `UID:${uid}`,
-            `DTSTAMP:${stamp}`,
-            `DTSTART;TZID=America/Chicago:${event.date.replaceAll("-", "")}T${event.start.replace(":", "")}00`,
-            `DTEND;TZID=America/Chicago:${event.date.replaceAll("-", "")}T${event.end.replace(":", "")}00`,
-            `SUMMARY:${escapeIcsText(`VIST 272 ${section}`)}`,
-            `DESCRIPTION:${escapeIcsText(description)}`
-        ];
-        if (event.room) lines.push(`LOCATION:${escapeIcsText(event.room)}`);
-        lines.push("END:VEVENT");
-        return lines.join("\r\n");
-    }
-
-    function allDayEventToIcs(marker, stamp) {
-        return [
-            "BEGIN:VEVENT",
-            `UID:vist272-${marker.date}-${marker.kind}@calendar.local`,
-            `DTSTAMP:${stamp}`,
-            `DTSTART;VALUE=DATE:${marker.date.replaceAll("-", "")}`,
-            `DTEND;VALUE=DATE:${nextDateKey(marker.date).replaceAll("-", "")}`,
-            `SUMMARY:${escapeIcsText(marker.title.replace("—", "-"))}`,
-            `DESCRIPTION:${escapeIcsText("TAMU Fall 2026 academic calendar date.")}`,
-            "END:VEVENT"
-        ].join("\r\n");
-    }
-
-    function downloadCalendar() {
-        const stamp = new Date().toISOString().replace(/[-:]|\.\d{3}/g, "");
-        const timezone = [
-            "BEGIN:VTIMEZONE",
-            "TZID:America/Chicago",
-            "BEGIN:DAYLIGHT",
-            "TZOFFSETFROM:-0600",
-            "TZOFFSETTO:-0500",
-            "TZNAME:CDT",
-            "DTSTART:19700308T020000",
-            "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU",
-            "END:DAYLIGHT",
-            "BEGIN:STANDARD",
-            "TZOFFSETFROM:-0500",
-            "TZOFFSETTO:-0600",
-            "TZNAME:CST",
-            "DTSTART:19701101T020000",
-            "RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU",
-            "END:STANDARD",
-            "END:VTIMEZONE"
-        ].join("\r\n");
-        const events = [
-            ...calendarMarkers.map((marker) => allDayEventToIcs(marker, stamp)),
-            ...classEvents.map((event) => timedEventToIcs(event, stamp))
-        ];
-        const calendar = [
-            "BEGIN:VCALENDAR",
-            "VERSION:2.0",
-            "PRODID:-//Texas A&M University//VIST 272 Fall 2026//EN",
-            "CALSCALE:GREGORIAN",
-            "METHOD:PUBLISH",
-            timezone,
-            ...events,
-            "END:VCALENDAR"
-        ].join("\r\n");
-        const encoder = new TextEncoder();
-        const foldedCalendar = calendar.split("\r\n").map((line) => {
-            const parts = [];
-            let part = "";
-            let length = 0;
-            for (const char of line) {
-                const bytes = encoder.encode(char).length;
-                if (length + bytes > 75) {
-                    parts.push(part);
-                    part = " ";
-                    length = 1;
-                }
-                part += char;
-                length += bytes;
-            }
-            parts.push(part);
-            return parts.join("\r\n");
-        }).join("\r\n");
-        const file = new Blob([`${foldedCalendar}\r\n`], { type: "text/calendar;charset=utf-8" });
-        const url = URL.createObjectURL(file);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = "vist272-fall-2026.ics";
-        link.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
-
-    downloadButton.addEventListener("click", downloadCalendar);
     renderMonth(activeMonth.getUTCFullYear(), activeMonth.getUTCMonth());
 })();
